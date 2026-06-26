@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FluidLander FL1 CFD WebGPU</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main>
+      <section class="toolbar">
+        <div>
+          <h1>FL1 2D CIP WebGPU</h1>
+          <p id="message">initializing</p>
+        </div>
+        <div class="stats">
+          <span>CFD step <strong id="frame">0</strong></span>
+          <span>Energy <strong id="energy">0</strong></span>
+          <span>Max <strong id="maxSpeed">0</strong></span>
+        </div>
+        <label class="modeControl">
+          stage
+          <select id="stageSelect">
+            <option value="1">1-1</option>
+            <option value="2">1-2</option>
+          </select>
+        </label>
+        <label class="modeControl">
+          advection
+          <select id="advectionModeSelect">
+            <option value="0">CIP</option>
+            <option value="16">RCIP</option>
+            <option value="1">semi-Lagrangian linear</option>
+            <option value="2">upwind</option>
+            <option value="3">Lax-Wendroff</option>
+            <option value="4">MacCormack</option>
+            <option value="5">BFECC</option>
+            <option value="6">WENO</option>
+            <option value="7">central differencing</option>
+            <option value="8">QUICK</option>
+            <option value="12">QUICK_RK</option>
+            <option value="9">QUICKEST</option>
+            <option value="13">QUICKEST_RK</option>
+            <option value="10">Kawamura-Kuwabara</option>
+            <option value="11">ENO</option>
+            <option value="14">ENO_RK</option>
+            <option value="15">WENO_RK</option>
+          </select>
+        </label>
+        <button id="pauseButton" type="button">Pause</button>
+        <button id="resetButton" type="button">Reset</button>
+      </section>
+
+      <section class="viewGrid">
+        <figure>
+          <figcaption>YUN / YVN velocity</figcaption>
+          <canvas id="velocityCanvas" width="192" height="144"></canvas>
+        </figure>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

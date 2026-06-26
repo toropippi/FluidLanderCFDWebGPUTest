@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>1D Advection Profile</title>
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+      .advectionPanel {
+        display: grid;
+        grid-template-columns: 1fr auto auto auto;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .advectionPanel label {
+        display: grid;
+        gap: 4px;
+        color: #c8d3e1;
+        font-size: 13px;
+      }
+
+      .advectionPanel select,
+      .advectionPanel input {
+        height: 34px;
+        border: 1px solid #536175;
+        border-radius: 6px;
+        background: #202938;
+        color: #f2f5fa;
+        padding: 0 10px;
+      }
+
+      #plotCanvas {
+        width: 100%;
+        aspect-ratio: 22 / 7;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 8px 0 0;
+        color: #c8d3e1;
+        font-size: 13px;
+      }
+
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .swatch {
+        width: 20px;
+        height: 3px;
+        display: inline-block;
+      }
+
+      @media (max-width: 760px) {
+        .advectionPanel {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="toolbar">
+        <div>
+          <h1>1D Advection Profile</h1>
+          <p>Box profile advection.</p>
+        </div>
+        <div class="stats">
+          <span>t <strong id="timeValue">0.000</strong></span>
+          <span>step <strong id="stepValue">0</strong></span>
+          <span>CFL <strong>0.10</strong></span>
+        </div>
+      </section>
+
+      <section class="advectionPanel">
+        <label>
+          scheme
+          <select id="schemeSelect">
+            <option value="upwind">upwind</option>
+            <option value="upwindRk">upwind_RK</option>
+            <option value="semiLinear">semi-Lagrangian linear</option>
+            <option value="laxWendroff">Lax-Wendroff</option>
+            <option value="cip">CIP</option>
+            <option value="central">central differencing</option>
+            <option value="centralRk">central differencing_RK</option>
+            <option value="quick">QUICK</option>
+            <option value="quickRk">QUICK_RK</option>
+            <option value="quickest">QUICKEST</option>
+            <option value="quickestRk">QUICKEST_RK</option>
+            <option value="kawamuraKuwabara">Kawamura-Kuwabara</option>
+            <option value="kawamuraKuwabaraRk">Kawamura-Kuwabara_RK</option>
+            <option value="eno">ENO</option>
+            <option value="enoRk">ENO_RK</option>
+            <option value="weno">WENO</option>
+            <option value="wenoRk">WENO_RK</option>
+            <option value="bfecc">BFECC</option>
+            <option value="maccormack">MacCormack</option>
+            <option value="rcip">RCIP</option>
+            <option value="cipCsl2">CIP-CSL2</option>
+            <option value="cipCsl3">CIP-CSL3</option>
+            <option value="cipCsl4">CIP-CSL4</option>
+            <option value="conservativeSemiLagrangian">conservative semi-Lagrangian</option>
+          </select>
+        </label>
+        <label>
+          steps/tick
+          <input id="stepsPerTick" type="number" min="1" max="200" value="2">
+        </label>
+        <button id="pauseButton" type="button">Pause</button>
+        <button id="resetButton" type="button">Reset</button>
+      </section>
+
+      <canvas id="plotCanvas" width="1540" height="490"></canvas>
+      <div class="legend">
+        <span><i id="selectedSwatch" class="swatch" style="background:#ff5c5c"></i><b id="selectedLegend">upwind</b></span>
+      </div>
+    </main>
+    <script type="module" src="./advection1d.js"></script>
+  </body>
+</html>
